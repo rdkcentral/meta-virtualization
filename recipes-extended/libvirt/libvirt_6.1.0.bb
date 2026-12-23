@@ -40,16 +40,8 @@ SRC_URI = "http://libvirt.org/sources/libvirt-${PV}.tar.xz;name=libvirt \
            file://0001-build-drop-unnecessary-libgnu.la-reference.patch \
            file://hook_support.py \
            file://gnutls-helper.py \
-           file://CVE-2020-10701.patch \
-           file://CVE-2020-25637_1.patch \
-           file://CVE-2020-25637_2.patch \
-           file://CVE-2020-25637_3.patch \
-           file://CVE-2020-25637_4.patch \
-           file://CVE-2021-3631.patch \
-           file://CVE-2021-3667.patch \
-           file://CVE-2022-0897.patch \
-           file://CVE-2021-3975.patch \
           "
+
 SRC_URI[libvirt.md5sum] = "a870e63f20fac2ccf98e716d05256145"
 SRC_URI[libvirt.sha256sum] = "167c185be45560e73dd3e14ed375778b555c01455192de2dafc4d0f74fabebc0"
 
@@ -348,12 +340,10 @@ do_install_append() {
 			break
 			;;
 		*)
-			if ${@bb.utils.contains('PACKAGECONFIG', 'qemu', 'true', 'false', d)}; then
-				chown -R qemu:qemu ${D}/${localstatedir}/lib/libvirt/qemu
-				echo "d qemu qemu 0755 ${localstatedir}/cache/libvirt/qemu none" \
-				    >> ${D}${sysconfdir}/default/volatiles/99_libvirt
-				break
-			fi
+			chown -R qemu:qemu ${D}/${localstatedir}/lib/libvirt/qemu
+			echo "d qemu qemu 0755 ${localstatedir}/cache/libvirt/qemu none" \
+			    >> ${D}${sysconfdir}/default/volatiles/99_libvirt
+			break
 			;;
 	esac
 

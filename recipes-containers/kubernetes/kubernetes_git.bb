@@ -1,4 +1,4 @@
-HOMEPAGE = "git://github.com/kubernetes/kubernetes;branch=master;protocol=https"
+HOMEPAGE = "git://github.com/kubernetes/kubernetes"
 SUMMARY = "Production-Grade Container Scheduling and Management"
 DESCRIPTION = "Kubernetes is an open source system for managing containerized \
 applications across multiple hosts, providing basic mechanisms for deployment, \
@@ -8,15 +8,9 @@ maintenance, and scaling of applications. \
 PV = "v1.17.1-beta+git${SRCREV_kubernetes}"
 SRCREV_kubernetes = "f45fc1861acab22eb6a4697e3fb831e85ef5ff9c"
 
-SRC_URI = "git://github.com/kubernetes/kubernetes.git;branch=release-1.17;name=kubernetes;protocol=https \
+SRC_URI = "git://github.com/kubernetes/kubernetes.git;branch=release-1.17;name=kubernetes \
            file://0001-hack-lib-golang.sh-use-CC-from-environment.patch \
            file://0001-cross-don-t-build-tests-by-default.patch \
-           file://CVE-2020-8564.patch \
-           file://CVE-2020-8565.patch \
-           file://CVE-2020-8566.patch \
-           file://CVE-2021-25735-pre1.patch \
-           file://CVE-2021-25735.patch \
-           file://CVE-2021-25737.patch \
           "
 
 DEPENDS += "rsync-native \

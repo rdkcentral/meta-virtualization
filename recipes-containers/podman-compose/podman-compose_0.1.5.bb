@@ -4,9 +4,9 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=b234ee4d69f5fce4486a80fdaf4a4263"
 
 inherit setuptools3 pypi
 
-SRC_URI = "git://github.com/containers/podman-compose.git;branch=devel;protocol=https"
+SRC_URI = "git://github.com/containers/podman-compose.git"
 
-SRCREV = "6289d25a42cfdb5dfcac863b1b1b4ace32ce31b7"
+SRCREV = "f008986633879acf3f54848dabbf07cef8e9c68f"
 
 S = "${WORKDIR}/git"
 
